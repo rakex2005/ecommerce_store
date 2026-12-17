@@ -1,0 +1,173 @@
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #222;
+}
+
+/* NAVIGATION BAR */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #ffffff;
+    border-bottom: 1px solid #eee;
+}
+
+header h1 {
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #888;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 400px;
+    background: #eae7e2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h2 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    background: #222;
+    color: white;
+    padding: 14px 35px;
+    font-size: 15px;
+}
+
+/* PRODUCTS SECTION */
+
+.products {
+    padding: 60px 7%;
+}
+
+.products h2 {
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+#productContainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* PRODUCT CARDS */
+
+.product-card {
+    background: white;
+    border: 1px solid #eee;
+    overflow: hidden;
+}
+
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    font-size: 17px;
+    margin: 15px;
+}
+
+.product-card p {
+    margin: 10px 15px;
+}
+
+.product-card button {
+    background: #222;
+    color: white;
+    width: calc(100% - 30px);
+    padding: 12px;
+    margin: 10px 15px 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    #productContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-card img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    #productContainer {
+        grid-template-columns: 1fr;
+    }
+
+}

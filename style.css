@@ -745,7 +745,9 @@ footer {
     }
 }
 
-/* FINAL PRODUCT CARD DESIGN */
+/* =================================
+   FINAL PRODUCT CARD DESIGN
+================================= */
 
 .product-card {
     background: #fff;
@@ -762,6 +764,7 @@ footer {
     box-shadow: 0 8px 20px rgba(0,0,0,0.10);
 }
 
+/* PRODUCT IMAGE */
 .product-card img {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -772,10 +775,10 @@ footer {
 
 /* PRODUCT NAME */
 .product-card h3 {
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 700;
     color: #222;
-    margin: 5px 0 0;
+    margin: 3px 0 0;
     padding: 0;
     line-height: 1.1;
     white-space: nowrap;
@@ -784,7 +787,7 @@ footer {
 }
 
 /* CATEGORY DESCRIPTION */
-.product-category {
+.product-card p.product-category {
     font-size: 9px;
     font-weight: 400;
     color: #003f8c;
@@ -793,38 +796,37 @@ footer {
     line-height: 1;
 }
 
-/* REMOVE STOCK FROM PRODUCT CARDS */
-.product-stock {
+/* HIDE STOCK */
+.product-card p.product-stock {
     display: none;
 }
 
 /* PRICE */
-.product-price {
+.product-card .product-price {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
-    font-size: 15px;
+    gap: 7px;
+    font-size: 18px;
     font-weight: bold;
     margin: 0;
     padding: 0;
     line-height: 1;
 }
 
-.old-price {
+.product-card .old-price {
     color: #999;
     text-decoration: line-through;
-    font-size: 12px;
+    font-size: 14px;
 }
 
-.sale-price {
+.product-card .sale-price {
     color: #d93636;
-    font-size: 15px;
+    font-size: 18px;
 }
 
-/* EXTRA CHARGES */
-.extra-charges {
+/* NO EXTRA CHARGES */
+.product-card .extra-charges {
     display: block;
     font-size: 9px;
     font-weight: 400;
@@ -835,12 +837,15 @@ footer {
 }
 
 /* OFFER BADGE */
-.offer-badge {
+.product-card .offer-badge {
     font-size: 12px;
     padding: 6px 10px;
 }
 
-/* MOBILE */
+/* =================================
+   MOBILE PRODUCT CARDS
+================================= */
+
 @media (max-width: 768px) {
 
     .products {
@@ -854,28 +859,31 @@ footer {
     }
 
     .product-card h3 {
-        font-size: clamp(12px, 3.5vw, 14px);
+        font-size: 16px;
     }
-    
-.product-category {
-    font-size: 8px;
-}
 
-.product-price {
-    font-size: 13px;
-    gap: 4px;
-    margin: 0;
-}
-
-.extra-charges {
-    font-size: 8px;
-}
-
-    .extra-charges {
+    .product-card p.product-category {
         font-size: 9px;
     }
 
-    .offer-badge {
+    .product-card .product-price {
+        font-size: 16px;
+        gap: 4px;
+    }
+
+    .product-card .old-price {
+        font-size: 11px;
+    }
+
+    .product-card .sale-price {
+        font-size: 16px;
+    }
+
+    .product-card .extra-charges {
+        font-size: 8px;
+    }
+
+    .product-card .offer-badge {
         font-size: 10px;
         padding: 5px 8px;
     }

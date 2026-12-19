@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | Wishers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff9f8;
+    color: #493b40;
+    overflow-x: hidden;
+}
+
+:root {
+    --pink: #ed9bb5;
+    --dark-pink: #d66f94;
+    --light-pink: #ffe7ef;
+    --cream: #fff9f3;
+    --brown: #59434b;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 390px;
+    background: linear-gradient(135deg, #ffe4ed, #fff3e9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 70px);
+    color: var(--dark-pink);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #795b66;
+}
+
+.hero .heart {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.decoration {
+    position: absolute;
+    font-size: 35px;
+    opacity: 0.65;
+    animation: float 4s ease-in-out infinite;
+}
+
+.d1 { top: 18%; left: 12%; }
+.d2 { bottom: 18%; right: 13%; animation-delay: 1s; }
+.d3 { top: 20%; right: 18%; animation-delay: 2s; }
+.d4 { bottom: 15%; left: 17%; animation-delay: 1.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* COMMON */
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 70px 25px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--dark-pink);
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #8c777f;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* INTRO */
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.intro-art {
+    min-height: 280px;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #ffdce8, #fff0e8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 110px;
+    box-shadow: 0 12px 35px rgba(214,111,148,0.10);
+}
+
+.intro-text h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.intro-text p {
+    color: #78656c;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* STORY */
+
+.story-box {
+    background: white;
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.035);
+}
+
+.story-box p {
+    max-width: 750px;
+    margin: auto;
+    color: #78656c;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* VALUES */
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.value-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 22px;
+    border: 1px solid #fce2eb;
+    transition: 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(214,111,148,0.12);
+}
+
+.value-card .icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.value-card h3 {
+    color: var(--dark-pink);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.value-card p {
+    color: #89767d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* OWNER */
+
+.owner {
+    background: linear-gradient(135deg, #ffe6ee, #fff4eb);
+    border-radius: 30px;
+    padding: 45px 30px;
+    text-align: center;
+}
+
+.owner-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.owner h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.owner p {
+    max-width: 650px;
+    margin: auto;
+    color: #78656c;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #503c44;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #f5dce5;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .hero {
+        min-height: 310px;
+    }
+
+    .hero p {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .decoration {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 45px 18px;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .intro-art {
+        min-height: 220px;
+        font-size: 85px;
+    }
+
+    .intro-text {
+        text-align: center;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .values {
+        grid-template-columns: 1fr;
+    }
+
+    .story-box {
+        padding: 28px 20px;
+    }
+
+    .owner {
+        padding: 35px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <span class="decoration d1">🌸</span>
+    <span class="decoration d2">💗</span>
+    <span class="decoration d3">✨</span>
+    <span class="decoration d4">🎀</span>
+
+    <div class="hero-content">
+        <div class="heart">♡</div>
+        <h1>About Wishers</h1>
+        <p>JUST WISH · JUST SHOP · JUST LOVE</p>
+    </div>
+
+</header>
+
+
+<!-- INTRO -->
+
+<section class="container intro">
+
+    <div class="intro-art">
+        🛍️
+    </div>
+
+    <div class="intro-text">
+
+        <h2>Welcome to Wishers!</h2>
+
+        <p>
+            Wishers is an independently owned and operated
+            online shopping store created to make shopping
+            simple, convenient and enjoyable.
+            <br><br>
+            Our aim is to bring customers a pleasant online
+            shopping experience where they can discover
+            products and shop comfortably from anywhere.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- STORY -->
+
+<section class="container">
+
+    <h2 class="section-title">Our Little Story ♡</h2>
+
+    <p class="section-subtitle">
+        Every dream starts somewhere.
+    </p>
+
+    <div class="story-box">
+
+        <p>
+            Wishers began as an independent online retail
+            initiative with a simple vision: to create a
+            convenient and customer-friendly shopping destination.
+            <br><br>
+            As a sole-owned business, the store is personally
+            managed by its proprietor, from maintaining product
+            listings to handling orders and communicating
+            with customers.
+            <br><br>
+            Every step is an opportunity to grow, improve
+            and make the shopping experience better.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- VALUES -->
+
+<section class="container">
+
+    <h2 class="section-title">What Matters to Us</h2>
+
+    <p class="section-subtitle">
+        The little things that make shopping better.
+    </p>
+
+    <div class="values">
+
+        <div class="value-card">
+            <div class="icon">💗</div>
+            <h3>Customer First</h3>
+            <p>
+                Making every shopping experience
+                comfortable and convenient.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">✨</div>
+            <h3>Transparency</h3>
+            <p>
+                Clear product information and
+                straightforward pricing.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <div class="icon">🎀</div>
+            <h3>Personal Care</h3>
+            <p>
+                Personally managing the store
+                with attention and responsibility.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- OWNER -->
+
+<section class="container">
+
+    <div class="owner">
+
+        <div class="owner-icon">👤</div>
+
+        <h2>Independently Owned ♡</h2>
+
+        <p>
+            Wishers is owned and operated by an individual
+            proprietor. The day-to-day activities of the store,
+            including product management, order processing
+            and customer communication, are handled directly
+            by the proprietor.
+            <br><br>
+            Thank you for supporting an independent
+            online shopping business!
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>Wishers ♡</h2>
+
+    <p>Just Wish. Just Shop. Just Love.</p>
+
+    <p style="margin-top:15px;">
+        © 2026 Wishers. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -103,8 +103,49 @@ checkoutForm.addEventListener("submit", async function(event) {
 
     };
 
-    console.log("Order details:", orderData);
+  const submitButton = document.getElementById("placeOrderButton");
 
-    alert("Order details collected successfully! Database connection testing comes next.");
+submitButton.disabled = true;
+submitButton.textContent = "Processing Order...";
 
+try {
+
+    const response = await fetch(API_URL, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+
+        body: JSON.stringify(orderData)
+
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+
+        alert("Order placed successfully! Your Order ID is: " + result.orderId);
+
+        localStorage.removeItem("wishersCart");
+
+        window.location.href = "index.html";
+
+    } else {
+
+        throw new Error(result.message || "Order submission failed.");
+
+    }
+
+} catch (error) {
+
+    console.error("Order Error:", error);
+
+    alert("Unable to place your order. Please try again.");
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Place Order";
+
+}
 });

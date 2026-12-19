@@ -666,3 +666,78 @@ footer {
     color: #e53935 !important;
     font-weight: bold;
 }
+
+/* =================================
+   CHECKOUT PAGE
+================================= */
+
+.checkout-container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.checkout-container h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.checkout-container h3 {
+    margin: 25px 0 15px;
+    color: #222;
+}
+
+.checkout-container label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+}
+
+.checkout-container input:not([type="radio"]),
+.checkout-container textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.checkout-container textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.checkout-container input[type="radio"] {
+    margin-right: 8px;
+}
+
+.checkout-item {
+    padding: 12px 0;
+}
+
+#placeOrderButton {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 6px;
+    background: #0077ff;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#placeOrderButton:hover {
+    background: #005ed1;
+}
+
+@media (max-width: 768px) {
+    .checkout-container {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+}

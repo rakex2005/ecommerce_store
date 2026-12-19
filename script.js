@@ -207,11 +207,24 @@ function loadProducts() {
                 addToCart(product);
             });
 
-            card.append(image, name, price, button);
+            // VIEW PRODUCT DETAILS BUTTON
+            const viewButton = document.createElement("button");
+
+            viewButton.textContent = "View Details";
+            viewButton.className = "view-details-button";
+
+            viewButton.addEventListener("click", () => {
+            window.location.href =
+            `product.html?id=${encodeURIComponent(product["Product ID"])}`;
+            });
+
+            card.append(image, name, price, button, viewButton);
 
             container.appendChild(card);
 
         });
+
+        
     };
 
     const script = document.createElement("script");

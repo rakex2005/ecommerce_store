@@ -1,15 +1,17 @@
-// =====================================
-// WISHERS - WEBSITE JAVASCRIPT
-// =====================================
+// ========================================
+// WISHERS WEBSITE JAVASCRIPT
+// ========================================
 
-
-// GOOGLE SHEETS API
 const API_URL = "https://script.google.com/macros/s/AKfycbzCYyJ_FAiXMzATbzbIySPO2o2bdx4lmbBGyhlDYseBBgy-LMLXlsV71v6RvhH-FY-R/exec";
 
+let allProducts = [];
 
-// =====================================
+let cart = JSON.parse(localStorage.getItem("wishersCart")) || [];
+
+
+// ========================================
 // 1. HAMBURGER MENU
-// =====================================
+// ========================================
 
 const menuToggle = document.getElementById("menuToggle");
 const sidebar = document.querySelector(".sidebar");
@@ -17,7 +19,7 @@ const overlay = document.querySelector(".overlay");
 
 if (menuToggle && sidebar && overlay) {
 
-    menuToggle.addEventListener("click", function () {
+    menuToggle.addEventListener("click", () => {
         sidebar.classList.toggle("active");
         overlay.classList.toggle("active");
     });
@@ -35,9 +37,9 @@ if (menuToggle && sidebar && overlay) {
 }
 
 
-// =====================================
+// ========================================
 // 2. BANNER SLIDER
-// =====================================
+// ========================================
 
 const slides = document.querySelectorAll(".slide");
 const dots = document.querySelectorAll(".dot");
@@ -50,17 +52,12 @@ let slideInterval;
 
 function showSlide(index) {
 
-    if (slides.length === 0) return;
+    if (!slides.length) return;
 
     currentSlide = (index + slides.length) % slides.length;
 
-    slides.forEach(slide => {
-        slide.classList.remove("active");
-    });
-
-    dots.forEach(dot => {
-        dot.classList.remove("active");
-    });
+    slides.forEach(slide => slide.classList.remove("active"));
+    dots.forEach(dot => dot.classList.remove("active"));
 
     slides[currentSlide].classList.add("active");
 
@@ -69,40 +66,34 @@ function showSlide(index) {
     }
 }
 
-function nextSlide() {
-    showSlide(currentSlide + 1);
-}
-
-function previousSlide() {
-    showSlide(currentSlide - 1);
-}
-
 function startSlider() {
     clearInterval(slideInterval);
-    slideInterval = setInterval(nextSlide, 5000);
+    slideInterval = setInterval(() => {
+        showSlide(currentSlide + 1);
+    }, 5000);
 }
 
-if (slides.length > 0) {
+if (slides.length) {
 
     showSlide(0);
     startSlider();
 
     if (nextBtn) {
-        nextBtn.addEventListener("click", function () {
-            nextSlide();
+        nextBtn.addEventListener("click", () => {
+            showSlide(currentSlide + 1);
             startSlider();
         });
     }
 
     if (prevBtn) {
-        prevBtn.addEventListener("click", function () {
-            previousSlide();
+        prevBtn.addEventListener("click", () => {
+            showSlide(currentSlide - 1);
             startSlider();
         });
     }
 
     dots.forEach((dot, index) => {
-        dot.addEventListener("click", function () {
+        dot.addEventListener("click", () => {
             showSlide(index);
             startSlider();
         });
@@ -110,9 +101,9 @@ if (slides.length > 0) {
 }
 
 
-// =====================================
-// 3. GOOGLE SHEETS PRODUCT LOADER
-// =====================================
+// ========================================
+// 3. LOAD PRODUCTS FROM GOOGLE SHEETS
+// ========================================
 
 function loadProducts() {
 
@@ -122,84 +113,305 @@ function loadProducts() {
 
     container.innerHTML = "Loading products...";
 
-    const callbackName = "receiveProducts";
+    window.receiveProducts = function(products) {
 
-    window[callbackName] = function (products) {
-
-        delete window[callbackName];
+        delete window.receiveProducts;
 
         container.innerHTML = "";
 
-        if (!products || products.length === 0) {
+        if (!products || !products.length) {
             container.innerHTML = "No products available.";
             return;
         }
+
+        allProducts = products;
 
         products.forEach(product => {
 
             const imageUrl = product["Image 1"] || "";
 
-            // Convert Google Drive image link
             const imageId = imageUrl.match(/\/d\/([^/]+)/);
 
             const finalImage = imageId
                 ? `https://drive.google.com/thumbnail?id=${imageId[1]}&sz=w1000`
                 : imageUrl;
 
-            // PRODUCT CARD
             const card = document.createElement("div");
             card.className = "product-card";
 
-            // PRODUCT IMAGE
             const image = document.createElement("img");
             image.src = finalImage;
             image.alt = product["Product Name"] || "Product";
             image.loading = "lazy";
 
-            image.onerror = function () {
-                this.alt = "Image unavailable";
-            };
-
-            // PRODUCT NAME
             const name = document.createElement("h3");
-            name.textContent = product["Product Name"] || "Unnamed Product";
+            name.textContent = product["Product Name"] || "Product";
 
-            // PRODUCT PRICE
             const price = document.createElement("p");
-            price.textContent = "₹" + (product["Sale Price"] || product["Regular Price"] || "0");
+            price.textContent = "₹" + (
+                product["Sale Price"] ||
+                product["Regular Price"] ||
+                0
+            );
 
-            // ADD TO CART BUTTON
             const button = document.createElement("button");
             button.textContent = "Add to Cart";
 
-            button.addEventListener("click", function () {
-                alert("Cart functionality will be added next!");
+            button.addEventListener("click", () => {
+                addToCart(product);
             });
 
             card.append(image, name, price, button);
 
             container.appendChild(card);
-
         });
-
     };
 
-    // LOAD JSONP API
     const script = document.createElement("script");
 
-    script.src = API_URL + "?callback=" + callbackName;
+    script.src = API_URL + "?callback=receiveProducts";
 
-    script.onerror = function () {
-        container.innerHTML = "Unable to load products. Please try again.";
-        delete window[callbackName];
+    script.onerror = () => {
+        container.innerHTML = "Unable to load products.";
+        delete window.receiveProducts;
     };
 
     document.body.appendChild(script);
 }
 
 
-// =====================================
-// 4. START WEBSITE
-// =====================================
+// ========================================
+// 4. ADD TO CART
+// ========================================
 
+function addToCart(product) {
+
+    const productId = String(product["Product ID"]);
+
+    const existingItem = cart.find(
+        item => String(item.id) === productId
+    );
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+            id: productId,
+            name: product["Product Name"],
+            price: Number(
+                product["Sale Price"] ||
+                product["Regular Price"] ||
+                0
+            ),
+            image: product["Image 1"] || "",
+            quantity: 1
+        });
+    }
+
+    saveCart();
+
+    alert("Product added to your cart!");
+}
+
+
+// ========================================
+// 5. SAVE CART
+// ========================================
+
+function saveCart() {
+
+    localStorage.setItem(
+        "wishersCart",
+        JSON.stringify(cart)
+    );
+
+    updateCart();
+}
+
+
+// ========================================
+// 6. UPDATE CART DISPLAY
+// ========================================
+
+function updateCart() {
+
+    const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    const totalQuantity = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    if (cartCount) {
+        cartCount.textContent = totalQuantity;
+    }
+
+    if (!cartItems || !cartTotal) return;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML =
+            '<p class="empty-cart">Your cart is empty.</p>';
+
+        cartTotal.textContent = "0";
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach(item => {
+
+        total += item.price * item.quantity;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const name = document.createElement("h4");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.textContent = "₹" + item.price;
+
+        const quantity = document.createElement("div");
+        quantity.className = "cart-quantity";
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+
+        minus.addEventListener("click", () => {
+            changeQuantity(item.id, -1);
+        });
+
+        const count = document.createElement("span");
+        count.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+
+        plus.addEventListener("click", () => {
+            changeQuantity(item.id, 1);
+        });
+
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.className = "remove-item";
+
+        remove.addEventListener("click", () => {
+            removeFromCart(item.id);
+        });
+
+        quantity.append(minus, count, plus);
+
+        row.append(name, price, quantity, remove);
+
+        cartItems.appendChild(row);
+    });
+
+    cartTotal.textContent = total.toFixed(2);
+}
+
+
+// ========================================
+// 7. CHANGE QUANTITY
+// ========================================
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        removeFromCart(id);
+        return;
+    }
+
+    saveCart();
+}
+
+
+// ========================================
+// 8. REMOVE PRODUCT
+// ========================================
+
+function removeFromCart(id) {
+
+    cart = cart.filter(
+        item => String(item.id) !== String(id)
+    );
+
+    saveCart();
+}
+
+
+// ========================================
+// 9. OPEN AND CLOSE CART
+// ========================================
+
+const cartButton = document.getElementById("cartButton");
+const cartSidebar = document.getElementById("cartSidebar");
+const cartOverlay = document.getElementById("cartOverlay");
+const closeCart = document.getElementById("closeCart");
+
+function openCart() {
+
+    cartSidebar.classList.add("active");
+    cartOverlay.classList.add("active");
+}
+
+function hideCart() {
+
+    cartSidebar.classList.remove("active");
+    cartOverlay.classList.remove("active");
+}
+
+if (cartButton) {
+    cartButton.addEventListener("click", openCart);
+}
+
+if (closeCart) {
+    closeCart.addEventListener("click", hideCart);
+}
+
+if (cartOverlay) {
+    cartOverlay.addEventListener("click", hideCart);
+}
+
+
+// ========================================
+// 10. CHECKOUT BUTTON
+// ========================================
+
+const checkoutButton = document.getElementById("checkoutButton");
+
+if (checkoutButton) {
+
+    checkoutButton.addEventListener("click", () => {
+
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        alert("Checkout functionality will be added next!");
+    });
+}
+
+
+// ========================================
+// 11. START WEBSITE
+// ========================================
+
+updateCart();
 loadProducts();

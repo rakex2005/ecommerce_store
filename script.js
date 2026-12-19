@@ -105,6 +105,21 @@ if (slides.length) {
 // 3. LOAD PRODUCTS FROM GOOGLE SHEETS
 // ========================================
 
+// Get the correct selling price
+function getProductPrice(product) {
+    const offer = String(product["Offer"] ?? "").trim();
+
+    const regularPrice = Number(product["Regular Price"]) || 0;
+    const salePrice = Number(product["Sale Price"]) || 0;
+
+    if (offer !== "" && salePrice > 0) {
+        return salePrice;
+    }
+
+    return regularPrice;
+}
+
+
 function loadProducts() {
 
     const container = document.getElementById("productContainer");
@@ -128,8 +143,8 @@ function loadProducts() {
 
         products.forEach(product => {
 
+            // PRODUCT IMAGE
             const imageUrl = product["Image 1"] || "";
-
             const imageId = imageUrl.match(/\/d\/([^/]+)/);
 
             const finalImage = imageId
@@ -139,21 +154,52 @@ function loadProducts() {
             const card = document.createElement("div");
             card.className = "product-card";
 
+            // IMAGE
             const image = document.createElement("img");
             image.src = finalImage;
             image.alt = product["Product Name"] || "Product";
             image.loading = "lazy";
 
+            // OFFER BADGE
+            const offer = String(product["Offer"] ?? "").trim();
+
+            if (offer !== "") {
+                const badge = document.createElement("span");
+                badge.className = "offer-badge";
+                badge.textContent = `${offer}% OFF`;
+                card.appendChild(badge);
+            }
+
+            // PRODUCT NAME
             const name = document.createElement("h3");
             name.textContent = product["Product Name"] || "Product";
 
-            const price = document.createElement("p");
-            price.textContent = "₹" + (
-                product["Sale Price"] ||
-                product["Regular Price"] ||
-                0
-            );
+            // PRODUCT PRICE
+            const price = document.createElement("div");
+            price.className = "product-price";
 
+            const regularPrice = Number(product["Regular Price"]) || 0;
+            const salePrice = Number(product["Sale Price"]) || 0;
+
+            if (offer !== "" && salePrice > 0) {
+
+                const oldPrice = document.createElement("span");
+                oldPrice.className = "old-price";
+                oldPrice.textContent = `₹${regularPrice}`;
+
+                const newPrice = document.createElement("span");
+                newPrice.className = "sale-price";
+                newPrice.textContent = `₹${salePrice}`;
+
+                price.append(oldPrice, newPrice);
+
+            } else {
+
+                price.textContent = `₹${regularPrice}`;
+
+            }
+
+            // ADD TO CART BUTTON
             const button = document.createElement("button");
             button.textContent = "Add to Cart";
 
@@ -164,6 +210,7 @@ function loadProducts() {
             card.append(image, name, price, button);
 
             container.appendChild(card);
+
         });
     };
 
@@ -201,11 +248,7 @@ function addToCart(product) {
         cart.push({
             id: productId,
             name: product["Product Name"],
-            price: Number(
-                product["Sale Price"] ||
-                product["Regular Price"] ||
-                0
-            ),
+            price: getProductPrice(product),
             image: product["Image 1"] || "",
             quantity: 1
         });

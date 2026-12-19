@@ -500,6 +500,128 @@ footer {
 }
 
 /* =================================
+   WISHERS HOMEPAGE PRODUCT DESIGN
+================================= */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    justify-content: center;
+    gap: 22px;
+    padding: 20px;
+}
+
+.product-card {
+    position: relative;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.product-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.product-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #101a35;
+    margin: 9px 0 2px;
+    line-height: 1.2;
+}
+
+.product-card p.product-category {
+    font-size: 10px;
+    font-weight: 400;
+    color: #003f8c;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.product-card p.product-stock {
+    display: none;
+}
+
+.product-card .product-price {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 9px 0 0;
+}
+
+.product-card .old-price {
+    font-size: 14px;
+    color: #888;
+    text-decoration: line-through;
+}
+
+.product-card .sale-price {
+    font-size: 20px;
+    color: #e32626;
+}
+
+.product-card .extra-charges {
+    display: block;
+    font-size: 9px;
+    font-weight: 400;
+    color: #999;
+    margin-top: 4px;
+}
+
+.product-card .offer-badge {
+    font-size: 11px;
+    padding: 5px 8px;
+}
+
+/* MOBILE PRODUCT DESIGN */
+
+@media (max-width: 768px) {
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .product-card {
+        padding: 8px;
+    }
+
+    .product-card h3 {
+        font-size: 15px;
+    }
+
+    .product-card .product-price {
+        font-size: 15px;
+        gap: 5px;
+    }
+
+    .product-card .sale-price {
+        font-size: 15px;
+    }
+
+    .product-card .old-price {
+        font-size: 11px;
+    }
+
+    .product-card .extra-charges {
+        font-size: 8px;
+    }
+}
+
+/* =================================
    PRODUCT DETAIL PAGE
 ================================= */
 
@@ -747,311 +869,3 @@ footer {
     }
 }
 
-/* =====================================
-   WISHERS PRODUCT CARD DESIGN
-===================================== */
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-    justify-content: center;
-    padding: 20px;
-}
-
-.product-card {
-    background: #fff;
-    border: 1px solid #e5e5e5;
-    border-radius: 22px;
-    padding: 18px;
-    text-align: center;
-    overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
-}
-
-/* PRODUCT IMAGE */
-
-.product-card img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    display: block;
-    border-radius: 16px;
-}
-
-/* PRODUCT NAME */
-
-.product-card h3 {
-    font-size: 26px;
-    font-weight: 700;
-    color: #101a35;
-    margin: 10px 0 0;
-    padding: 0;
-    line-height: 1.15;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* CATEGORY DESCRIPTION */
-
-.product-card p.product-category {
-    font-size: 15px;
-    font-weight: 400;
-    color: #003f8c;
-    margin: 2px 0 0;
-    padding: 0;
-    line-height: 1.15;
-}
-
-/* HIDE STOCK ON PRODUCT CARD */
-
-.product-card p.product-stock {
-    display: none;
-}
-
-/* PRICE */
-
-.product-card .product-price {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    font-size: 24px;
-    font-weight: 700;
-    margin: 12px 0 0;
-    padding: 0;
-    line-height: 1;
-}
-
-.product-card .old-price {
-    color: #888;
-    text-decoration: line-through;
-    font-size: 20px;
-}
-
-.product-card .sale-price {
-    color: #e32626;
-    font-size: 24px;
-    font-weight: 700;
-}
-
-/* NO EXTRA CHARGES */
-
-.product-card .extra-charges {
-    display: block;
-    font-size: 10px;
-    font-weight: 400;
-    color: #999;
-    margin: 5px 0 0;
-    padding: 0;
-    line-height: 1;
-}
-
-/* OFFER BADGE */
-
-.product-card .offer-badge {
-    font-size: 14px;
-    padding: 8px 12px;
-}
-
-/* =====================================
-   MOBILE PRODUCT CARDS
-===================================== */
-
-@media (max-width: 768px) {
-
-  .products {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        padding: 10px;
-    }
-
-    .product-card {
-        min-width: 0;
-        padding: 8px;
-        border-radius: 12px;
-    }
-
-    .product-card img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-        border-radius: 8px;
-    }
-}
-
-    .product-card h3 {
-        font-size: 15px;
-        margin-top: 6px;
-        line-height: 1.1;
-    }
-
-    .product-card p.product-category {
-        font-size: 9px;
-        margin-top: 2px;
-        line-height: 1.1;
-    }
-
-    .product-card .product-price {
-        font-size: 15px;
-        gap: 6px;
-        margin-top: 8px;
-    }
-
-    .product-card .old-price {
-        font-size: 12px;
-    }
-
-    .product-card .sale-price {
-        font-size: 15px;
-    }
-
-    .product-card .extra-charges {
-        font-size: 8px;
-        margin-top: 4px;
-    }
-
-    .product-card .offer-badge {
-        font-size: 10px;
-        padding: 5px 8px;
-    }
-}
-
-/* COMPACT PRODUCT CARD DESIGN */
-
-.products {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 360px)) !important;
-    justify-content: center !important;
-    gap: 22px !important;
-    padding: 20px !important;
-}
-
-.product-card {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 10px;
-    border-radius: 14px;
-    background: #fff;
-    text-align: center;
-}
-
-/* PRODUCT IMAGE */
-.product-card img {
-    display: block;
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 4 / 5 !important;
-    object-fit: cover !important;
-    border-radius: 9px;
-}
-
-/* PRODUCT NAME */
-.product-card h3 {
-    font-size: 20px;
-    font-weight: 700;
-    margin: 5px 0 0;
-    line-height: 1.1;
-}
-
-/* CATEGORY */
-.product-card p.product-category {
-    font-size: 10px;
-    font-weight: 400;
-    color: #003f8c;
-    margin: 1px 0 0;
-    line-height: 1.1;
-}
-
-/* HIDE STOCK */
-.product-card p.product-stock {
-    display: none;
-}
-
-/* PRICE */
-.product-card .product-price {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    font-size: 18px;
-    font-weight: 700;
-    margin: 7px 0 0;
-    line-height: 1;
-}
-
-.product-card .old-price {
-    font-size: 14px;
-}
-
-.product-card .sale-price {
-    font-size: 18px;
-    color: #e32626;
-}
-
-/* NO EXTRA CHARGES */
-.product-card .extra-charges {
-    display: block;
-    font-size: 9px;
-    font-weight: 400;
-    color: #999;
-    margin: 3px 0 0;
-    line-height: 1;
-}
-
-/* OFFER */
-.product-card .offer-badge {
-    font-size: 11px;
-    padding: 5px 8px;
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-
-    .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-        padding: 10px !important;
-    }
-
-    .product-card {
-        padding: 7px;
-        border-radius: 10px;
-    }
-
-    .product-card img {
-        aspect-ratio: 4 / 5 !important;
-        border-radius: 7px;
-    }
-
-    .product-card h3 {
-        font-size: 14px;
-    }
-
-    .product-card p.product-category {
-        font-size: 9px;
-    }
-
-    .product-card .product-price {
-        font-size: 14px;
-        gap: 5px;
-        margin-top: 6px;
-    }
-
-    .product-card .old-price {
-        font-size: 11px;
-    }
-
-    .product-card .sale-price {
-        font-size: 14px;
-    }
-
-    .product-card .extra-charges {
-        font-size: 8px;
-        margin-top: 3px;
-    }
-}

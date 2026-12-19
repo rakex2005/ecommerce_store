@@ -199,18 +199,20 @@ function loadProducts() {
 
             }
 
-            // ADD TO CART BUTTON
-            const button = document.createElement("button");
-            button.textContent = "Add to Cart";
+      // PRODUCT CARD
+card.append(image, name, price);
 
-            button.addEventListener("click", () => {
-                addToCart(product);
-            });
+// Open product page when clicking product details
+[image, name, price].forEach(element => {
+    element.style.cursor = "pointer";
 
-           
+    element.addEventListener("click", () => {
+        window.location.href =
+            `product.html?id=${encodeURIComponent(product["Product ID"])}`;
+    });
+});
 
-            card.append(image, name, price, button);
-
+container.appendChild(card);
 // Open product page when clicking product details
 [image, name, price].forEach(element => {
     element.style.cursor = "pointer";

@@ -207,18 +207,19 @@ function loadProducts() {
                 addToCart(product);
             });
 
-            // VIEW PRODUCT DETAILS BUTTON
-            const viewButton = document.createElement("button");
+           
 
-            viewButton.textContent = "View Details";
-            viewButton.className = "view-details-button";
+            card.append(image, name, price, button);
 
-            viewButton.addEventListener("click", () => {
-            window.location.href =
+// Open product page when clicking product details
+[image, name, price].forEach(element => {
+    element.style.cursor = "pointer";
+
+    element.addEventListener("click", () => {
+        window.location.href =
             `product.html?id=${encodeURIComponent(product["Product ID"])}`;
-            });
-
-            card.append(image, name, price, button, viewButton);
+    });
+});
 
             container.appendChild(card);
 

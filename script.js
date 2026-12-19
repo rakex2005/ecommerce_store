@@ -332,11 +332,15 @@ function updateCart() {
         const row = document.createElement("div");
         row.className = "cart-item";
 
-        const name = document.createElement("h4");
-        name.textContent = item.name;
+       const name = document.createElement("h4");
+name.textContent = item.name;
 
-        const price = document.createElement("p");
-        price.textContent = "₹" + item.price;
+const variant = document.createElement("p");
+variant.textContent =
+    `Size: ${item.size || "N/A"} | Colour: ${item.colour || "N/A"}`;
+
+const price = document.createElement("p");
+price.textContent = "₹" + item.price;
 
         const quantity = document.createElement("div");
         quantity.className = "cart-quantity";
@@ -368,7 +372,7 @@ function updateCart() {
 
         quantity.append(minus, count, plus);
 
-        row.append(name, price, quantity, remove);
+        row.append(name, variant, price, quantity, remove);
 
         cartItems.appendChild(row);
     });

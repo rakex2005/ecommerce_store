@@ -177,15 +177,20 @@ function displayProduct(product) {
     // STOCK AVAILABILITY
     const stock = document.createElement("p");
 
-    const stockQuantity = Number(product["Stock Quantity"]) || 0;
+const stockQuantity = Number(product["Stock Quantity"]) || 0;
 
-    stock.className = stockQuantity > 0
-        ? "stock-available"
-        : "stock-unavailable";
+if (stockQuantity <= 0) {
+    stock.textContent = "Out of Stock";
+    stock.className = "stock-unavailable";
 
-    stock.textContent = stockQuantity > 0
-        ? `In Stock (${stockQuantity} available)`
-        : "Out of Stock";
+} else if (stockQuantity <= 5) {
+    stock.textContent = "Low on Stock";
+    stock.className = "stock-low";
+
+} else {
+    stock.textContent = "In Stock";
+    stock.className = "stock-available";
+}
 
     // ADD TO CART
     const addButton = document.createElement("button");

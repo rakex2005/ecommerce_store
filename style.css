@@ -224,9 +224,10 @@ header {
 /* PRODUCT GRID */
 .products {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 280px));
+    grid-template-columns: repeat(2, minmax(0, 620px));
     justify-content: center;
-    gap: 25px;
+    gap: 28px;
+    padding: 20px;
 }
 
 /* PRODUCT CARD */

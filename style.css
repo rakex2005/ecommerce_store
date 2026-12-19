@@ -224,9 +224,9 @@ header {
 /* PRODUCT GRID */
 .products {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 620px));
-    justify-content: center;
-    gap: 28px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 280px));
+    justify-content: end;
+    gap: 22px;
     padding: 20px;
 }
 
@@ -249,10 +249,9 @@ header {
 .product-card img {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 9px;
 }
 
 .product-card h3 {

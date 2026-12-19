@@ -8,7 +8,7 @@ let allProducts = [];
 
 let cart = JSON.parse(localStorage.getItem("wishersCart")) || [];
 
-
+ 
 // ========================================
 // 1. HAMBURGER MENU
 // ========================================

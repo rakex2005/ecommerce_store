@@ -599,8 +599,10 @@ footer {
     }
 
     .product-card {
-        padding: 8px;
-    }
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+}
 
     .product-card h3 {
         font-size: 18px;

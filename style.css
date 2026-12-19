@@ -788,7 +788,7 @@ footer {
 
 /* CATEGORY DESCRIPTION */
 .product-card p.product-category {
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 400;
     color: #003f8c;
     margin: 0;
@@ -863,7 +863,7 @@ footer {
     }
 
     .product-card p.product-category {
-        font-size: 9px;
+        font-size: 11px;
     }
 
     .product-card .product-price {

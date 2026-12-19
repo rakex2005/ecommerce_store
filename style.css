@@ -788,7 +788,7 @@ footer {
 
 /* CATEGORY DESCRIPTION */
 .product-card p.product-category {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 400;
     color: #003f8c;
     margin: 0;
@@ -817,12 +817,12 @@ footer {
 .product-card .old-price {
     color: #999;
     text-decoration: line-through;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .product-card .sale-price {
     color: #d93636;
-    font-size: 18px;
+    font-size: 16px;
 }
 
 /* NO EXTRA CHARGES */
@@ -863,7 +863,7 @@ footer {
     }
 
     .product-card p.product-category {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .product-card .product-price {
@@ -872,11 +872,11 @@ footer {
     }
 
     .product-card .old-price {
-        font-size: 11px;
+        font-size: 13px;
     }
 
     .product-card .sale-price {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .product-card .extra-charges {

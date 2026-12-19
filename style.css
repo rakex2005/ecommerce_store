@@ -290,9 +290,11 @@ footer {
 
 /* MOBILE RESPONSIVENESS */
 @media (max-width: 768px) {
-    header {
-        padding: 12px 5%;
+    .banner-slider {
+        height: auto;
+        aspect-ratio: 16 / 9;
     }
+}
 
       .logo-name img {
         width: 45px;

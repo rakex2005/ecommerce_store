@@ -745,7 +745,7 @@ footer {
     }
 }
 
-/* PRODUCT CARD DESIGN */
+/* FINAL PRODUCT CARD DESIGN */
 
 .product-card {
     background: #fff;
@@ -765,44 +765,37 @@ footer {
 .product-card img {
     width: 100%;
     aspect-ratio: 1 / 1;
-    height: auto;
     object-fit: cover;
+    display: block;
     border-radius: 7px;
 }
 
 /* PRODUCT NAME */
 .product-card h3 {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
-    margin: 9px 0 2px;
-    line-height: 1.2;
+    color: #222;
+    margin: 5px 0 0;
+    padding: 0;
+    line-height: 1.1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-/* CATEGORY */
+/* CATEGORY DESCRIPTION */
 .product-category {
-    font-size: 12px;
-    color: #888;
-    margin: 2px 0;
-    line-height: 1.2;
+    font-size: 11px;
+    font-weight: 500;
+    color: #003f8c;
+    margin: 0;
+    padding: 0;
+    line-height: 1.1;
 }
 
-/* STOCK */
+/* REMOVE STOCK FROM PRODUCT CARDS */
 .product-stock {
-    font-size: 12px;
-    font-weight: 600;
-    margin: 5px 0;
-    line-height: 1.2;
-}
-
-.in-stock {
-    color: #0077dd;
-}
-
-.out-of-stock {
-    color: #e53935;
+    display: none;
 }
 
 /* PRICE */
@@ -810,32 +803,34 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-    font-size: 16px;
+    gap: 6px;
+    flex-wrap: nowrap;
+    font-size: 15px;
     font-weight: bold;
-    margin: 5px 0 2px;
-    line-height: 1.2;
+    margin: 2px 0 0;
+    padding: 0;
+    line-height: 1.1;
 }
 
 .old-price {
     color: #999;
     text-decoration: line-through;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .sale-price {
     color: #d93636;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 /* EXTRA CHARGES */
 .extra-charges {
     display: block;
-    font-size: 10px;
+    font-size: 9px;
     color: #999;
-    margin: 2px 0 0;
-    line-height: 1.2;
+    margin: 0;
+    padding: 0;
+    line-height: 1.1;
 }
 
 /* OFFER BADGE */
@@ -854,25 +849,20 @@ footer {
     }
 
     .product-card {
-        padding: 9px;
-        border-radius: 9px;
+        padding: 8px;
     }
 
     .product-card h3 {
-        font-size: clamp(12px, 3.5vw, 15px);
+        font-size: clamp(12px, 3.5vw, 14px);
     }
 
     .product-category {
         font-size: 10px;
     }
 
-    .product-stock {
-        font-size: 10px;
-    }
-
     .product-price {
         font-size: 13px;
-        gap: 5px;
+        gap: 4px;
     }
 
     .old-price {
@@ -885,94 +875,6 @@ footer {
 
     .extra-charges {
         font-size: 9px;
-    }
-
-    .offer-badge {
-        font-size: 10px;
-        padding: 5px 8px;
-    }
-}
-
-/* COMPACT PRODUCT CARDS - MOBILE */
-@media (max-width: 768px) {
-
-    .products {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        padding: 0 10px;
-    }
-
-    .product-card {
-        min-width: 0;
-        padding: 9px;
-        border-radius: 10px;
-        text-align: center;
-    }
-
-    /* Square product image */
-    .product-card img {
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        height: auto;
-        object-fit: cover;
-        border-radius: 6px;
-    }
-
-    /* Product name - one line with ... if too long */
-    .product-card h3 {
-        font-size: clamp(12px, 3.5vw, 15px);
-        font-weight: 600;
-        margin: 7px 0 2px;
-        line-height: 1.2;
-
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    /* Category */
-    .product-category {
-        font-size: clamp(10px, 2.8vw, 12px);
-        color: #888;
-        margin: 2px 0;
-        line-height: 1.2;
-    }
-
-    /* Stock */
-    .product-stock {
-        font-size: 11px;
-        margin: 5px 0;
-        line-height: 1.2;
-    }
-
-    /* Price */
-    .product-price {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 6px;
-        font-size: 14px;
-        margin: 5px 0 2px;
-        line-height: 1.2;
-    }
-
-    .old-price {
-        font-size: 11px;
-    }
-
-    .sale-price {
-        font-size: 14px;
-    }
-
-    /* No Extra Charges */
-    .extra-charges {
-        display: block;
-        font-size: 9px;
-        color: #999;
-        margin: 2px 0 0;
-        line-height: 1.2;
     }
 
     .offer-badge {

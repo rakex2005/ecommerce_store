@@ -25,9 +25,24 @@ header {
     z-index: 100;
 }
 
-header h1 {
-    font-size: 28px;
-    letter-spacing: 2px;
+.logo-name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-name img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.logo-name h1 {
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: white;
 }
 
 /* MENU BUTTON */

@@ -861,7 +861,8 @@ footer {
 
 @media (max-width: 768px) {
 
-    .products {
+  .products {
+        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
         padding: 10px;
@@ -874,9 +875,13 @@ footer {
     }
 
     .product-card img {
-        border-radius: 8px;
+        width: 100%;
+        height: auto;
         aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 8px;
     }
+}
 
     .product-card h3 {
         font-size: 15px;

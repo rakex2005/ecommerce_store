@@ -4,7 +4,7 @@
 // ======================================
 
 // IMPORTANT: Replace this with your actual Cloudflare Worker URL.
-const WORKER_URL = "https://wishers-payment-api.your-subdomain.workers.dev";
+const WORKER_URL = "wishers-payment-api.rakeshbose2005.workers.dev";
 
 const CART_KEY = "wishersCart";
 

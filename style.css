@@ -801,4 +801,48 @@ footer {
     font-size: 10px;
     color: #999;
     margin-top: 5px;
+} 
+
+/* COMPACT PRODUCT CARDS ON MOBILE */
+@media (max-width: 768px) {
+
+    .product-card {
+        padding: 9px;
+        border-radius: 8px;
+    }
+
+    .product-card img {
+        height: 155px;
+        border-radius: 5px;
+    }
+
+    .product-card h3 {
+        font-size: 13px;
+        margin-top: 9px;
+        margin-bottom: 3px;
+        line-height: 1.3;
+    }
+
+    .product-category {
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+
+    .product-stock {
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+
+    .product-price {
+        font-size: 14px;
+    }
+
+    .extra-charges {
+        font-size: 9px;
+        margin-top: 3px;
+    }
+
+    .products {
+        gap: 10px;
+    }
 }

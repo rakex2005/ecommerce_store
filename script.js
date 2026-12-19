@@ -461,7 +461,7 @@ if (checkoutButton) {
             return;
         }
 
-        alert("Checkout functionality will be added next!");
+        window.location.href = "checkout.html";
     });
 }
 

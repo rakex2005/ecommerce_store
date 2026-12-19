@@ -25,11 +25,11 @@ function loadProducts() {
 
             const imageUrl = product["Image 1"] || "";
 
-            const imageId = imageUrl.match(/\/d\/([^/]+)/);
+           const imageId = imageUrl.match(/\/d\/([^/]+)/);
 
-            const finalImage = imageId
-                ? `https://drive.google.com/uc?export=view&id=${imageId[1]}`
-                : imageUrl;
+const finalImage = imageId
+    ? `https://drive.google.com/thumbnail?id=${imageId[1]}&sz=w1000`
+    : imageUrl;
 
             const card = document.createElement("div");
 

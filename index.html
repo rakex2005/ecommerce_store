@@ -1,54 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>My Online Store</title>
-
+    <title>Wishers - Women's Fashion</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>MY STORE</h1>
+<header>
+    <div class="logo-name">
+        <h1>WISHERS</h1>
+    </div>
 
-        <nav>
-            <a href="#">Home</a>
-            <a href="#">Shop</a>
-            <a href="#">Categories</a>
-            <a href="#">Contact</a>
-        </nav>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+</header>
 
-        <button id="cartButton">Cart (0)</button>
-    </header>
+<div class="overlay" id="overlay"></div>
 
-    <main>
+<nav class="sidebar" id="sidebar">
+    <a href="#">Home</a>
+    <a href="#shop">Shop Now</a>
+    <a href="#categories">Categories</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+    <a href="#">Offers</a>
+</nav>
 
-        <section class="hero">
-            <h2>Discover Your Style</h2>
-            <p>Explore our latest collection.</p>
-            <button>Shop Now</button>
-        </section>
+<main>
 
-        <section class="products">
-            <h2>Our Products</h2>
+    <section class="banner-slider">
 
-            <div id="productContainer">
-                Loading products...
+        <div class="slide active">
+            <div class="banner-content">
+                <h2>Discover Your Style</h2>
+                <p>Explore the latest fashion collections.</p>
+                <a href="#shop">SHOP NOW</a>
             </div>
+        </div>
 
-        </section>
+        <div class="slide">
+            <div class="banner-content">
+                <h2>Traditional Collection</h2>
+                <p>Elegance for every occasion.</p>
+                <a href="#shop">EXPLORE NOW</a>
+            </div>
+        </div>
 
-    </main>
+        <div class="slide">
+            <div class="banner-content">
+                <h2>New Arrivals</h2>
+                <p>Find something you love.</p>
+                <a href="#shop">SHOP NOW</a>
+            </div>
+        </div>
 
-    <footer>
-        <p>© 2026 My Store. All Rights Reserved.</p>
-    </footer>
+        <button class="nav-btn prev" id="prevBtn">❮</button>
+        <button class="nav-btn next" id="nextBtn">❯</button>
 
-    <script src="script.js"></script>
+        <div class="dots">
+            <button class="dot active"></button>
+            <button class="dot"></button>
+            <button class="dot"></button>
+        </div>
+
+    </section>
+
+    <section id="shop" class="shop-section">
+
+        <div class="section-heading">
+            <h2>Our Collection</h2>
+            <p>Explore our latest products</p>
+        </div>
+
+        <div id="productContainer" class="products">
+            Loading products...
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <h2>WISHERS</h2>
+    <p>Fashion that defines you.</p>
+    <p>© 2026 Wishers. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>

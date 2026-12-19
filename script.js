@@ -228,7 +228,6 @@ card.append(
     image,
     name,
     category,
-    stock,
     price,
     extraCharges
 );

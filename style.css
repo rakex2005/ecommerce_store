@@ -428,4 +428,44 @@ footer {
 
 #checkoutButton:hover {
     background: #0056c7;
+} 
+
+/* PRODUCT OFFER BADGE */
+.product-card {
+    position: relative;
+}
+
+.offer-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #e53935;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+/* PRODUCT PRICES */
+.product-price {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.old-price {
+    color: #888;
+    text-decoration: line-through;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.sale-price {
+    color: #e53935;
 }

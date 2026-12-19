@@ -170,9 +170,29 @@ function loadProducts() {
                 card.appendChild(badge);
             }
 
-            // PRODUCT NAME
-            const name = document.createElement("h3");
-            name.textContent = product["Product Name"] || "Product";
+           // PRODUCT NAME
+const name = document.createElement("h3");
+name.textContent = product["Product Name"] || "Product";
+
+// PRODUCT CATEGORY
+const category = document.createElement("p");
+category.className = "product-category";
+category.textContent =
+    `${product["Category"] || ""} · ${product["Subcategory"] || ""}`;
+
+// STOCK STATUS
+const stock = document.createElement("p");
+stock.className = "product-stock";
+
+const stockQuantity = Number(product["Stock Quantity"]) || 0;
+
+if (stockQuantity > 0) {
+    stock.textContent = "● In Stock";
+    stock.classList.add("in-stock");
+} else {
+    stock.textContent = "● Out of Stock";
+    stock.classList.add("out-of-stock");
+}
 
             // PRODUCT PRICE
             const price = document.createElement("div");
@@ -198,9 +218,20 @@ function loadProducts() {
                 price.textContent = `₹${regularPrice}`;
 
             }
+         // EXTRA CHARGES NOTE
+const extraCharges = document.createElement("small");
+extraCharges.className = "extra-charges";
+extraCharges.textContent = "No Extra Charges";
 
       // PRODUCT CARD
-card.append(image, name, price);
+card.append(
+    image,
+    name,
+    category,
+    stock,
+    price,
+    extraCharges
+);
 
 // Open product page when clicking product details
 [image, name, price].forEach(element => {

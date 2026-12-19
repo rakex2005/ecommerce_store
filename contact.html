@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | Wishers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff9f8;
+    color: #493b40;
+}
+
+:root {
+    --pink: #ed9bb5;
+    --dark-pink: #d66f94;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 300px;
+    background: linear-gradient(135deg, #ffe4ed, #fff3e9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 65px);
+    color: var(--dark-pink);
+}
+
+.hero p {
+    margin-top: 12px;
+    letter-spacing: 2px;
+    font-size: 13px;
+    color: #795b66;
+}
+
+.decoration {
+    position: absolute;
+    font-size: 32px;
+    animation: float 4s infinite ease-in-out;
+}
+
+.d1 { top: 20%; left: 15%; }
+.d2 { bottom: 20%; right: 15%; animation-delay: 1s; }
+.d3 { top: 25%; right: 20%; animation-delay: 2s; }
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 60px 22px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #927e85;
+    font-size: 13px;
+    margin-bottom: 40px;
+}
+
+/* CONTACT CARDS */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.contact-card {
+    background: white;
+    border: 1px solid #f9dce7;
+    border-radius: 22px;
+    padding: 30px 22px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(214,111,148,0.12);
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    color: var(--dark-pink);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    font-size: 13px;
+    color: #806d75;
+    line-height: 1.8;
+}
+
+.contact-card a {
+    color: var(--dark-pink);
+    text-decoration: none;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* SUPPORT */
+
+.support-box {
+    margin-top: 45px;
+    background: linear-gradient(135deg, #ffe6ee, #fff3e9);
+    border-radius: 25px;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+.support-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+.support-box p {
+    font-size: 13px;
+    line-height: 2;
+    color: #78656c;
+}
+
+/* FOOTER */
+
+footer {
+    background: #503c44;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #f5dce5;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    .hero {
+        min-height: 260px;
+    }
+
+    .hero p {
+        font-size: 10px;
+    }
+
+    .decoration {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 40px 18px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        padding: 25px 18px;
+    }
+
+    .support-box {
+        padding: 30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+    <span class="decoration d1">🌸</span>
+    <span class="decoration d2">💗</span>
+    <span class="decoration d3">✨</span>
+
+    <div>
+        <h1>Contact Us</h1>
+        <p>WE WOULD LOVE TO HEAR FROM YOU ♡</p>
+    </div>
+
+</header>
+
+<main class="container">
+
+    <h2 class="section-title">Get in Touch</h2>
+
+    <p class="subtitle">
+        Have a question? We're always happy to help!
+    </p>
+
+    <div class="contact-grid">
+
+        <!-- EMAIL -->
+
+        <div class="contact-card">
+            <div class="icon">📧</div>
+            <h3>Email Support</h3>
+            <p>
+                For orders, products and general enquiries.
+                <br>
+                <a href="mailto:wishers.and.co@gmail.com">
+                    wishers.and.co@gmail.com
+                </a>
+            </p>
+        </div>
+
+        <!-- WHATSAPP -->
+
+        <div class="contact-card">
+            <div class="icon">📱</div>
+            <h3>Business WhatsApp</h3>
+            <p>
+                Contact us for assistance with your orders.
+                <br>
+                <a href="https://wa.me/918902599121"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    +91 89025 99121
+                </a>
+            </p>
+        </div>
+
+        <!-- INSTAGRAM -->
+
+        <div class="contact-card">
+            <div class="icon">📸</div>
+            <h3>Instagram</h3>
+            <p>
+                Follow Wishers for our latest collections and updates.
+                <br>
+                <a href="https://www.instagram.com/wisherandco/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    @wisherandco
+                </a>
+            </p>
+        </div>
+
+        <!-- ORDER ASSISTANCE -->
+
+        <div class="contact-card">
+            <div class="icon">🛍️</div>
+            <h3>Order Assistance</h3>
+            <p>
+                Need help with an order or product?
+                Get in touch with us.
+            </p>
+        </div>
+
+        <!-- CUSTOMER CARE -->
+
+        <div class="contact-card">
+            <div class="icon">💗</div>
+            <h3>Customer Care</h3>
+            <p>
+                We value your questions, feedback
+                and shopping experience.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="support-box">
+
+        <h2>We're Here to Help! 🎀</h2>
+
+        <p>
+            Wishers is independently owned and operated.
+            Customer enquiries and order-related assistance
+            are handled directly by the proprietor.
+            <br><br>
+            Please contact us through the available
+            communication channels for assistance.
+        </p>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <h2>WISHERS ♡</h2>
+
+    <p>Fashion that defines you.</p>
+
+    <p style="margin-top:15px;">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About Us</a>
+    </p>
+
+    <p style="margin-top:10px;">
+        © 2026 Wishers. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

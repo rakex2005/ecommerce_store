@@ -627,3 +627,18 @@ footer {
     }
 
 }
+
+.stock-available {
+    color: #16843d !important;
+    font-weight: bold;
+}
+
+.stock-low {
+    color: #e69500 !important;
+    font-weight: bold;
+}
+
+.stock-unavailable {
+    color: #e53935 !important;
+    font-weight: bold;
+}

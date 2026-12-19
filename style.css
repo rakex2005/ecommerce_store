@@ -290,8 +290,13 @@ footer {
         padding: 12px 5%;
     }
 
-    header h1 {
-        font-size: 23px;
+      .logo-name img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo-name h1 {
+        font-size: 25px;
     }
 
     .banner-slider {

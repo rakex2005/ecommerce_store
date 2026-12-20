@@ -1155,3 +1155,26 @@ footer {
     color: #777;
     margin-top: 12px;
 }
+
+.product-loader {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.product-loader img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.product-loader p {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #777;
+}

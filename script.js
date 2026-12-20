@@ -126,7 +126,12 @@ function loadProducts() {
 
     if (!container) return;
 
-    container.innerHTML = "Loading products...";
+    container.innerHTML = `
+    <div class="product-loader">
+        <img src="loading.gif" alt="Loading products...">
+        <p>Loading your collection...</p>
+    </div>
+`;
 
     window.receiveProducts = function(products) {
 

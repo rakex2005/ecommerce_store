@@ -6,70 +6,101 @@
     <title>Categories | Wishers</title>
     <link rel="stylesheet" href="style.css">
 
-    <style>
-        .categories-section {
-            max-width: 1200px;
-            margin: 50px auto;
-            padding: 0 25px;
-        }
+   <style>
+    .categories-section {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 25px;
+    }
 
-        .categories-heading {
-            text-align: center;
-            margin-bottom: 35px;
+    .categories-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .categories-heading h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .categories-heading p {
+        color: #777;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .category-card {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+        text-decoration: none;
+        color: white;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+    }
+
+    .category-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 0.45s ease;
+    }
+
+    .category-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(
+                to top,
+                rgba(0,0,0,0.65),
+                rgba(0,0,0,0.08) 45%,
+                transparent 70%
+            );
+        box-shadow: inset 0 0 25px rgba(0,0,0,0.28);
+        pointer-events: none;
+    }
+
+    .category-card h3 {
+        position: absolute;
+        z-index: 2;
+        bottom: 18px;
+        left: 18px;
+        margin: 0;
+        color: white;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+    }
+
+    .category-card:hover img {
+        transform: scale(1.06);
+    }
+
+    @media (max-width: 768px) {
+        .category-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .categories-heading h1 {
-            font-size: 32px;
-            margin-bottom: 10px;
-        }
-
-        .categories-heading p {
-            color: #777;
-        }
-
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 25px;
-        }
-
-        .category-card {
-            text-decoration: none;
-            color: #222;
-            text-align: center;
-            display: block;
-        }
-
-        .category-card img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.10);
-            transition: transform 0.3s ease;
-        }
-
-        .category-card:hover img {
-            transform: translateY(-5px);
+            font-size: 26px;
         }
 
         .category-card h3 {
-            margin-top: 13px;
-            font-size: 19px;
+            font-size: 17px;
+            bottom: 13px;
+            left: 13px;
         }
-
-        @media (max-width: 768px) {
-            .category-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 18px;
-            }
-
-            .categories-heading h1 {
-                font-size: 26px;
-            }
-        }
-    </style>
+    }
+</style>
 </head>
 
 <body>

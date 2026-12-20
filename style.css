@@ -874,3 +874,132 @@ footer {
         padding: 20px;
     }
 }
+
+/* =================================
+   HOMEPAGE HORIZONTAL CATEGORIES
+================================= */
+
+.home-categories {
+    width: 100%;
+    padding: 30px 0;
+    overflow: hidden;
+}
+
+.home-category-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 5px 25px 18px;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.home-category-track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.home-category-track::-webkit-scrollbar-thumb {
+    background: #aaa;
+    border-radius: 10px;
+}
+
+.home-category-track::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.home-category-card {
+    position: relative;
+
+    flex: 0 0 220px;
+    width: 220px;
+    height: 220px;
+
+    display: block;
+    overflow: hidden;
+
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+
+    scroll-snap-align: start;
+
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+}
+
+.home-category-card img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center top;
+
+    transition: transform 0.4s ease;
+}
+
+.home-category-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.65),
+        rgba(0,0,0,0.08) 45%,
+        transparent 70%
+    );
+
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.28);
+
+    pointer-events: none;
+}
+
+.home-category-card h3 {
+    position: absolute;
+
+    z-index: 2;
+
+    bottom: 16px;
+    left: 16px;
+
+    margin: 0;
+
+    color: white;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+/* Hover effect */
+
+.home-category-card:hover img {
+    transform: scale(1.06);
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .home-categories {
+        padding: 20px 0;
+    }
+
+    .home-category-track {
+        gap: 14px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .home-category-card {
+        flex: 0 0 220px;
+        width: 220px;
+        height: 220px;
+    }
+
+}

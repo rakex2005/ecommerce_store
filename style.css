@@ -1128,4 +1128,30 @@ footer {
         left: 12px;
     }
 
+} 
+
+/* PRODUCT LOADING ANIMATION */
+
+.product-loader {
+    width: 100%;
+    min-height: 250px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.product-loader img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.product-loader p {
+    font-size: 14px;
+    color: #777;
+    margin-top: 12px;
 }

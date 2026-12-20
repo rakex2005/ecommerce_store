@@ -1,176 +1,320 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Categories | Wishers</title>
+
+    <link rel="icon" type="image/png"
+        href="https://drive.google.com/thumbnail?id=1kq5L_AwFboAlGe0j3NUPgf9Gs0hl_De2&sz=w64">
+
     <link rel="stylesheet" href="style.css">
 
-   <style>
-    .categories-section {
-        max-width: 1200px;
-        margin: 50px auto;
-        padding: 0 25px;
-    }
+    <style>
+        .categories-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
 
-    .categories-heading {
-        text-align: center;
-        margin-bottom: 35px;
-    }
+        .categories-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
 
-    .categories-heading h1 {
-        font-size: 32px;
-        margin-bottom: 10px;
-    }
+        .categories-heading h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
 
-    .categories-heading p {
-        color: #777;
-    }
+        .categories-heading p {
+            color: #777;
+        }
 
-    .category-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 25px;
-    }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+        }
 
-    .category-card {
-        position: relative;
-        display: block;
-        overflow: hidden;
-        aspect-ratio: 1 / 1;
-        border-radius: 12px;
-        text-decoration: none;
-        color: white;
-        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
-    }
+        .category-card {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+        }
 
-    .category-card img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center top;
-        transition: transform 0.45s ease;
-    }
+        .category-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.45s ease;
+        }
 
-    .category-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-            linear-gradient(
+        .category-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(
                 to top,
                 rgba(0,0,0,0.65),
                 rgba(0,0,0,0.08) 45%,
                 transparent 70%
             );
-        box-shadow: inset 0 0 25px rgba(0,0,0,0.28);
-        pointer-events: none;
-    }
 
-    .category-card h3 {
-        position: absolute;
-        z-index: 2;
-        bottom: 18px;
-        left: 18px;
-        margin: 0;
-        color: white;
-        font-size: 22px;
-        font-weight: 600;
-        letter-spacing: 0.4px;
-    }
-
-    .category-card:hover img {
-        transform: scale(1.06);
-    }
-
-    @media (max-width: 768px) {
-        .category-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .categories-heading h1 {
-            font-size: 26px;
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.28);
+            pointer-events: none;
         }
 
         .category-card h3 {
-            font-size: 17px;
-            bottom: 13px;
-            left: 13px;
+            position: absolute;
+            z-index: 2;
+            bottom: 18px;
+            left: 18px;
+            margin: 0;
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
         }
-    }
-</style>
+
+        .category-card:hover img {
+            transform: scale(1.06);
+        }
+
+        @media (max-width: 768px) {
+
+            .category-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .categories-heading h1 {
+                font-size: 26px;
+            }
+
+            .category-card h3 {
+                font-size: 17px;
+                bottom: 13px;
+                left: 13px;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
 
-    <section class="categories-section">
+    <!-- HEADER -->
+    <header>
 
-        <div class="categories-heading">
-            <h1>Explore Categories</h1>
-            <p>Find your style. Discover your collection.</p>
-        </div>
+        <div class="logo-name">
 
-        <div class="category-grid">
+            <img src="https://drive.google.com/thumbnail?id=1kq5L_AwFboAlGe0j3NUPgf9Gs0hl_De2&sz=w500"
+                 alt="Wishers Logo">
 
-            <!-- MEN -->
-            <a href="collection.html?type=gender&value=Men" class="category-card">
-                <img
-                    src="https://drive.google.com/thumbnail?id=16uA0BDOo-i_jW6cC49jJQQBVrAZvhIEN&sz=w1000"
-                    alt="Men"
-                    loading="lazy">
-                <h3>Men</h3>
-            </a>
-
-            <!-- WOMEN -->
-            <a href="collection.html?type=gender&value=Women" class="category-card">
-                <img
-                    src="https://drive.google.com/thumbnail?id=1Pp8Kpb4lRze6c6THm-EJxUCUmxWEZ8Yi&sz=w1000"
-                    alt="Women"
-                    loading="lazy">
-                <h3>Women</h3>
-            </a>
-
-            <!-- UNISEX -->
-            <a href="collection.html?type=gender&value=Unisex" class="category-card">
-                <img
-                    src="https://drive.google.com/thumbnail?id=1rxeY9E3PyL6FNIsRPpRwQSDchJrYRaR3&sz=w1000"
-                    alt="Unisex"
-                    loading="lazy">
-                <h3>Unisex</h3>
-            </a>
-
-            <!-- T-SHIRTS -->
-            <a href="collection.html?type=category&value=T-Shirts" class="category-card">
-                <img
-                    src="https://drive.google.com/thumbnail?id=1xSXUQcPf3VoegHYJtkfcw4AC5qWP-FNH&sz=w1000"
-                    alt="T-Shirts"
-                    loading="lazy">
-                <h3>T-Shirts</h3>
-            </a>
-
-            <!-- HOODIES -->
-            <a href="collection.html?type=category&value=Hoodies" class="category-card">
-                <img
-                    src="https://drive.google.com/thumbnail?id=1T3Y875u6i9RU0VS5NHotyVkECaqvqBir&sz=w1000"
-                    alt="Hoodies"
-                    loading="lazy">
-                <h3>Hoodies</h3>
-            </a>
-
-            <!-- WINTER -->
-            <a href="collection.html?type=category&value=Winter" class="category-card">
-                <img
-                    src="https://drive.google.com/thumbnail?id=1ukLeC3Jy6M3IfXsvXmNqvnqn46-_3oiF&sz=w1000"
-                    alt="Winter"
-                    loading="lazy">
-                <h3>Winter</h3>
-            </a>
+            <h1>Wishers</h1>
 
         </div>
 
-    </section>
+        <div class="header-actions">
+
+            <button class="cart-button" id="cartButton">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+        </div>
+
+    </header>
+
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+
+    <!-- SHOPPING CART -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <aside class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+
+            <h2>My Shopping Cart</h2>
+
+            <button id="closeCart">&times;</button>
+
+        </div>
+
+        <div id="cartItems">
+
+            <p class="empty-cart">Your cart is empty.</p>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <h3>Subtotal: ₹<span id="cartTotal">0</span></h3>
+
+            <button id="checkoutButton">Proceed to Checkout</button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- NAVIGATION SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop Now</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="offers.html">Offers</a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <section class="categories-section">
+
+            <div class="categories-heading">
+
+                <h1>Explore Categories</h1>
+
+                <p>Find your style. Discover your collection.</p>
+
+            </div>
+
+
+            <div class="category-grid">
+
+
+                <!-- MEN -->
+                <a href="collection.html?type=gender&value=Men"
+                   class="category-card">
+
+                    <img
+                        src="https://drive.google.com/thumbnail?id=16uA0BDOo-i_jW6cC49jJQQBVrAZvhIEN&sz=w1000"
+                        alt="Men"
+                        loading="lazy">
+
+                    <h3>Men</h3>
+
+                </a>
+
+
+                <!-- WOMEN -->
+                <a href="collection.html?type=gender&value=Women"
+                   class="category-card">
+
+                    <img
+                        src="https://drive.google.com/thumbnail?id=1Pp8Kpb4lRze6c6THm-EJxUCUmxWEZ8Yi&sz=w1000"
+                        alt="Women"
+                        loading="lazy">
+
+                    <h3>Women</h3>
+
+                </a>
+
+
+                <!-- UNISEX -->
+                <a href="collection.html?type=gender&value=Unisex"
+                   class="category-card">
+
+                    <img
+                        src="https://drive.google.com/thumbnail?id=1rxeY9E3PyL6FNIsRPpRwQSDchJrYRaR3&sz=w1000"
+                        alt="Unisex"
+                        loading="lazy">
+
+                    <h3>Unisex</h3>
+
+                </a>
+
+
+                <!-- T-SHIRTS -->
+                <a href="collection.html?type=category&value=T-Shirts"
+                   class="category-card">
+
+                    <img
+                        src="https://drive.google.com/thumbnail?id=1xSXUQcPf3VoegHYJtkfcw4AC5qWP-FNH&sz=w1000"
+                        alt="T-Shirts"
+                        loading="lazy">
+
+                    <h3>T-Shirts</h3>
+
+                </a>
+
+
+                <!-- HOODIES -->
+                <a href="collection.html?type=category&value=Hoodies"
+                   class="category-card">
+
+                    <img
+                        src="https://drive.google.com/thumbnail?id=1T3Y875u6i9RU0VS5NHotyVkECaqvqBir&sz=w1000"
+                        alt="Hoodies"
+                        loading="lazy">
+
+                    <h3>Hoodies</h3>
+
+                </a>
+
+
+                <!-- WINTER -->
+                <a href="collection.html?type=category&value=Winter"
+                   class="category-card">
+
+                    <img
+                        src="https://drive.google.com/thumbnail?id=1ukLeC3Jy6M3IfXsvXmNqvnqn46-_3oiF&sz=w1000"
+                        alt="Winter"
+                        loading="lazy">
+
+                    <h3>Winter</h3>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>WISHERS</h2>
+
+        <p>Fashion that defines you.</p>
+
+        <p>
+            <a href="about.html" style="color: inherit; text-decoration: none;">
+                About Us
+            </a>
+        </p>
+
+        <p>© 2026 Wishers. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
 
 </body>
+
 </html>

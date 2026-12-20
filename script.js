@@ -144,7 +144,12 @@ function loadProducts() {
             return;
         }
 
-        allProducts = products;
+       allProducts = products;
+
+// Shuffle products only on the Shop page
+if (document.body.classList.contains("shop-page")) {
+    products = [...products].sort(() => Math.random() - 0.5);
+}
 
         products.forEach(product => {
 

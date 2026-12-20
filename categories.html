@@ -1,1 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | Wishers</title>
+    <link rel="stylesheet" href="style.css">
 
+    <style>
+        .categories-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
+
+        .categories-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .categories-heading h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .categories-heading p {
+            color: #777;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            text-decoration: none;
+            color: #222;
+            text-align: center;
+        }
+
+        .category-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover img {
+            transform: translateY(-5px);
+        }
+
+        .category-card h3 {
+            margin-top: 13px;
+            font-size: 19px;
+        }
+
+        @media (max-width: 768px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .categories-heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="categories-section">
+
+        <div class="categories-heading">
+            <h1>Explore Categories</h1>
+            <p>Find your style. Discover your collection.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <a href="collection.html?type=gender&value=Men" class="category-card">
+                <img src="https://drive.google.com/file/d/16uA0BDOo-i_jW6cC49jJQQBVrAZvhIEN/view?usp=drive_link" alt="Men">
+                <h3>Men</h3>
+            </a>
+
+            <a href="collection.html?type=gender&value=Women" class="category-card">
+                <img src="https://drive.google.com/file/d/1Pp8Kpb4lRze6c6THm-EJxUCUmxWEZ8Yi/view?usp=drive_link" alt="Women">
+                <h3>Women</h3>
+            </a>
+
+            <a href="collection.html?type=gender&value=Unisex" class="category-card">
+                <img src="https://drive.google.com/file/d/1rxeY9E3PyL6FNIsRPpRwQSDchJrYRaR3/view?usp=drive_link" alt="Unisex">
+                <h3>Unisex</h3>
+            </a>
+
+            <a href="collection.html?type=category&value=T-Shirts" class="category-card">
+                <img src="https://drive.google.com/file/d/1xSXUQcPf3VoegHYJtkfcw4AC5qWP-FNH/view?usp=drive_link" alt="T-Shirts">
+                <h3>T-Shirts</h3>
+            </a>
+
+            <a href="collection.html?type=category&value=Hoodies" class="category-card">
+                <img src="https://drive.google.com/file/d/1T3Y875u6i9RU0VS5NHotyVkECaqvqBir/view?usp=drive_link" alt="Hoodies">
+                <h3>Hoodies</h3>
+            </a>
+
+            <a href="collection.html?type=category&value=Winter" class="category-card">
+                <img src="https://drive.google.com/file/d/1ukLeC3Jy6M3IfXsvXmNqvnqn46-_3oiF/view?usp=drive_link" alt="Winter">
+                <h3>Winter</h3>
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

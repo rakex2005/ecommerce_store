@@ -881,26 +881,32 @@ footer {
 
 .home-categories {
     width: 100%;
-    padding: 30px 0;
-    overflow: hidden;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
 }
 
 .home-category-track {
     display: flex;
-    gap: 20px;
+    gap: 18px;
+
+    width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
 
-    padding: 5px 25px 18px;
+    padding: 5px 2px 15px;
+    box-sizing: border-box;
 
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-
     -webkit-overflow-scrolling: touch;
 }
 
+/* Hide scrollbar but keep scrolling */
+
 .home-category-track::-webkit-scrollbar {
-    height: 6px;
+    height: 5px;
 }
 
 .home-category-track::-webkit-scrollbar-thumb {
@@ -908,16 +914,15 @@ footer {
     border-radius: 10px;
 }
 
-.home-category-track::-webkit-scrollbar-track {
-    background: transparent;
-}
+/* CATEGORY CARDS */
 
 .home-category-card {
     position: relative;
 
-    flex: 0 0 220px;
-    width: 220px;
-    height: 220px;
+    flex: 0 0 calc((100% - 54px) / 4);
+    aspect-ratio: 1 / 1;
+
+    min-width: 0;
 
     display: block;
     overflow: hidden;
@@ -932,10 +937,10 @@ footer {
 }
 
 .home-category-card img {
+    display: block;
+
     width: 100%;
     height: 100%;
-
-    display: block;
 
     object-fit: cover;
     object-position: center top;
@@ -945,7 +950,6 @@ footer {
 
 .home-category-card::after {
     content: "";
-
     position: absolute;
     inset: 0;
 
@@ -963,43 +967,47 @@ footer {
 
 .home-category-card h3 {
     position: absolute;
-
     z-index: 2;
 
-    bottom: 16px;
-    left: 16px;
+    bottom: 15px;
+    left: 15px;
 
     margin: 0;
-
     color: white;
-    font-size: 21px;
+
+    font-size: 20px;
     font-weight: 600;
 }
-
-/* Hover effect */
 
 .home-category-card:hover img {
     transform: scale(1.06);
 }
 
-/* Mobile */
+
+/* =================================
+   MOBILE CATEGORY LAYOUT
+================================= */
 
 @media (max-width: 768px) {
 
     .home-categories {
-        padding: 20px 0;
+        padding: 20px 12px;
     }
 
     .home-category-track {
-        gap: 14px;
-        padding-left: 15px;
-        padding-right: 15px;
+        gap: 12px;
     }
 
     .home-category-card {
-        flex: 0 0 220px;
-        width: 220px;
-        height: 220px;
+        flex: 0 0 145px;
+        width: 145px;
+        height: 145px;
+    }
+
+    .home-category-card h3 {
+        font-size: 16px;
+        bottom: 12px;
+        left: 12px;
     }
 
 }

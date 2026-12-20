@@ -29,7 +29,7 @@
 
         .category-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 25px;
         }
 
@@ -37,9 +37,11 @@
             text-decoration: none;
             color: #222;
             text-align: center;
+            display: block;
         }
 
         .category-card img {
+            display: block;
             width: 100%;
             aspect-ratio: 1 / 1;
             object-fit: cover;
@@ -59,7 +61,7 @@
 
         @media (max-width: 768px) {
             .category-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 18px;
             }
 
@@ -81,33 +83,57 @@
 
         <div class="category-grid">
 
+            <!-- MEN -->
             <a href="collection.html?type=gender&value=Men" class="category-card">
-                <img src="https://drive.google.com/file/d/16uA0BDOo-i_jW6cC49jJQQBVrAZvhIEN/view?usp=drive_link" alt="Men">
+                <img
+                    src="https://drive.google.com/uc?export=view&id=16uA0BDOo-i_jW6cC49jJQQBVrAZvhIEN"
+                    alt="Men"
+                    loading="lazy">
                 <h3>Men</h3>
             </a>
 
+            <!-- WOMEN -->
             <a href="collection.html?type=gender&value=Women" class="category-card">
-                <img src="https://drive.google.com/file/d/1Pp8Kpb4lRze6c6THm-EJxUCUmxWEZ8Yi/view?usp=drive_link" alt="Women">
+                <img
+                    src="https://drive.google.com/uc?export=view&id=1Pp8Kpb4lRze6c6THm-EJxUCUmxWEZ8Yi"
+                    alt="Women"
+                    loading="lazy">
                 <h3>Women</h3>
             </a>
 
+            <!-- UNISEX -->
             <a href="collection.html?type=gender&value=Unisex" class="category-card">
-                <img src="https://drive.google.com/file/d/1rxeY9E3PyL6FNIsRPpRwQSDchJrYRaR3/view?usp=drive_link" alt="Unisex">
+                <img
+                    src="https://drive.google.com/uc?export=view&id=1rxeY9E3PyL6FNIsRPpRwQSDchJrYRaR3"
+                    alt="Unisex"
+                    loading="lazy">
                 <h3>Unisex</h3>
             </a>
 
+            <!-- T-SHIRTS -->
             <a href="collection.html?type=category&value=T-Shirts" class="category-card">
-                <img src="https://drive.google.com/thumbnail?id=1xSXUQcPf3VoegHYJtkfcw4AC5qWP-FNH&sz=w1000" alt="T-Shirts">
+                <img
+                    src="https://drive.google.com/uc?export=view&id=1xSXUQcPf3VoegHYJtkfcw4AC5qWP-FNH"
+                    alt="T-Shirts"
+                    loading="lazy">
                 <h3>T-Shirts</h3>
             </a>
 
+            <!-- HOODIES -->
             <a href="collection.html?type=category&value=Hoodies" class="category-card">
-                <img src="https://drive.google.com/file/d/1T3Y875u6i9RU0VS5NHotyVkECaqvqBir/view?usp=drive_link" alt="Hoodies">
+                <img
+                    src="https://drive.google.com/uc?export=view&id=1T3Y875u6i9RU0VS5NHotyVkECaqvqBir"
+                    alt="Hoodies"
+                    loading="lazy">
                 <h3>Hoodies</h3>
             </a>
 
+            <!-- WINTER -->
             <a href="collection.html?type=category&value=Winter" class="category-card">
-                <img src="https://drive.google.com/file/d/1ukLeC3Jy6M3IfXsvXmNqvnqn46-_3oiF/view?usp=drive_link" alt="Winter">
+                <img
+                    src="https://drive.google.com/uc?export=view&id=1ukLeC3Jy6M3IfXsvXmNqvnqn46-_3oiF"
+                    alt="Winter"
+                    loading="lazy">
                 <h3>Winter</h3>
             </a>
 

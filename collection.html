@@ -1,1 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Collection | Wishers</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .collection-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .collection-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .collection-heading h1 {
+            font-size: 30px;
+        }
+
+        .collection-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 240px);
+            justify-content: start;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .collection-products .product-card {
+            width: 240px;
+        }
+
+        .collection-products .product-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .collection-products .product-card button {
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .collection-products {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                padding: 10px 0;
+            }
+
+            .collection-products .product-card {
+                width: 100%;
+                padding: 8px;
+            }
+
+            .collection-products .product-card img {
+                height: auto;
+                aspect-ratio: 1 / 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="collection-section">
+
+        <div class="collection-heading">
+            <h1 id="collectionTitle">Loading Collection...</h1>
+        </div>
+
+        <div id="collectionProductContainer" class="collection-products">
+            Loading products...
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+    <script src="collection.js"></script>
+
+</body>
+</html>
